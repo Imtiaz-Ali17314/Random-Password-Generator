@@ -3,20 +3,108 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Random Password Generators</title>
+    <title>Cipher Vault | Advanced Password Architect</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <div class="background-effect"></div>
+    
     <div class="container">
-      <h1>Generate a <br /><span>Random Password</span></h1>
-      <div class="display">
-        <input type="text" id="password" placeholder="Password" />
-        <img src="images/copy.png" alt="Copy.png" onclick="copyPassword()" />
+      <h1>Cipher Vault</h1>
+      
+      <div class="password-display">
+        <input type="text" id="password" readonly placeholder="GENERATE PASSWORD" />
+        <button class="copy-btn" id="copyBtn" onclick="copyPassword()" title="Copy to Clipboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+        <button class="copy-btn" onclick="generateQR()" title="Generate QR Code" style="margin-left: 10px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <path d="M7 17h.01"></path>
+            <path d="M17 7h.01"></path>
+            <path d="M17 17h.01"></path>
+          </svg>
+        </button>
+
       </div>
-      <button onclick="createPassword()">
-        <img src="images/generate.png" />Generate Password
+
+      <div class="strength-section">
+        <div class="strength-label">
+          <span>Security Level</span>
+          <span id="strengthText">Weak</span>
+        </div>
+        <div class="strength-meter">
+          <div class="strength-bar" id="strengthBar"></div>
+        </div>
+      </div>
+
+      <div class="settings">
+        <div class="setting-item slider-container">
+          <div class="setting-label">Password Length: <span id="lengthVal">12</span></div>
+          <input type="range" id="lengthSlider" min="8" max="64" value="12" />
+        </div>
+
+        <div class="options-grid">
+          <label class="option-item">
+            <input type="checkbox" id="uppercase" checked />
+            <span class="setting-label">Uppercase</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" id="lowercase" checked />
+            <span class="setting-label">Lowercase</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" id="numbers" checked />
+            <span class="setting-label">Numbers</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" id="symbols" checked />
+            <span class="setting-label">Symbols</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="generate-btn" onclick="createPassword()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 2v6h-6"></path>
+          <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
+          <path d="M3 22v-6h6"></path>
+          <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
+        </svg>
+        Generate Cipher
       </button>
+
+      <div class="history-section">
+        <div class="history-header">
+          <h3>Cipher History</h3>
+          <button class="clear-history" onclick="clearHistory()">Wipe Logs</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <!-- History items will be injected here -->
+        </div>
+      </div>
+
+      <div id="qrModal" class="modal">
+        <div class="modal-content">
+          <span class="close-modal" onclick="closeQR()">&times;</span>
+          <h3>Secure Scan</h3>
+          <div id="qrCodeContainer"></div>
+          <p>Scan to transfer cipher to mobile</p>
+        </div>
+      </div>
     </div>
+
+
+    <div id="toast" style="position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: var(--accent-cyan); color: var(--bg-color); padding: 10px 20px; border-radius: 30px; font-weight: 700; opacity: 0; transition: opacity 0.3s; z-index: 1000; pointer-events: none;">COPIED TO VAULT</div>
+
+
     <script src="script.js"></script>
   </body>
 </html>
+
