@@ -41,12 +41,12 @@ To utilize Cipher Vault locally, simply clone the repository and run it in your 
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/Imtiaz-Ali17314/Random-Password-Generator.git
+git clone https://github.com/Imtiaz-Ali17314/CIPHER-VAULT-random-password-generator
 ```
 
 ### 2. Navigate to directory
 ```bash
-cd Random-Password-Generator
+cd CIPHER-VAULT-random-password-generator
 ```
 
 ### 3. Launch the Application
